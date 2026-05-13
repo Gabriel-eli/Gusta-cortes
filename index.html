@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!--<base href="https://d16ilfvy4mv02r.cloudfront.net/workspaces/G5vXadUWThOokU0TiqvIKBszBVpk9WpQ/8426ba65-ffff-431d-8ddd-ad69e868c068/files/">-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Gusta Cortes | Premium Barbershop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<!-- ===== APP CLIENTE ===== -->
+<div id="app-client">
+    <nav id="nav">
+        <a href="#" class="nav-logo">GUSTA CORTES</a>
+        <button class="hamburger" id="hamburger" onclick="App.toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#servicos" onclick="App.closeMenu()">Serviços</a></li>
+            <li><a href="#barbeiros" onclick="App.closeMenu()">Barbeiros</a></li>
+            <li><a href="#agendar" onclick="App.closeMenu()">Agendar</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#" class="nav-btn" id="btnCliente">Minha Conta</a>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="watermark" style="top:15%;left:-5%;transform:rotate(-18deg);opacity:.025;">GUSTA CORTES</div>
+        <p class="hero-eyebrow">Premium Barbershop · Est. 2017</p>
+        <h1 class="hero-title">A Arte<br>do <em>Corte</em><br>Perfeito</h1>
+        <p class="hero-sub">Mais do que um corte — uma experiência. Tradição, precisão e estilo em cada detalhe.</p>
+        <div class="hero-ctas">
+            <a href="#agendar" class="btn-primary">Agendar Agora</a>
+            <a href="#servicos" class="btn-ghost">Ver Serviços</a>
+        </div>
+        <div class="hero-scroll-hint"><span>Scroll</span><div class="scroll-bar"></div></div>
+    </section>
+
+    <section id="servicos">
+        <p class="s-eyebrow reveal">O que fazemos</p>
+        <h2 class="s-title reveal d1">Serviços <em>Premium</em></h2>
+        <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <section id="barbeiros" style="background:var(--black);">
+        <p class="s-eyebrow reveal">Nossa equipe</p>
+        <h2 class="s-title reveal d1">Os <em>Mestres</em><br>da Navalha</h2>
+        <div class="barbers-grid" id="barbersGrid"></div>
+    </section>
+
+    <section id="agendar">
+        <div style="text-align:center;margin-bottom:0;position:relative;z-index:1;">
+            <p class="s-eyebrow reveal">Agendamento Online</p>
+            <h2 class="s-title reveal d1" style="margin-bottom:4px;">Reserve seu <em>Horário</em></h2>
+        </div>
+
+        <div class="booking-wrap reveal">
+            <div class="bcard">
+                <label class="step-lbl">1 — Escolha seu Barbeiro</label>
+                <div class="barber-picker" id="barberPicker">
+                    <div class="booking-hint">Carregando barbeiros...</div>
+                </div>
+
+                <div id="bookingDateTimeSection" style="display:none;">
+                    <label class="step-lbl">2 — Escolha a Data</label>
+                    <div class="cal-wrap">
+                        <div class="cal-header">
+                            <button class="cal-nav" id="calPrev" onclick="App.calPrevMonth()">&#8249;</button>
+                            <span class="cal-title" id="calTitle"></span>
+                            <button class="cal-nav" id="calNext" onclick="App.calNextMonth()">&#8250;</button>
+                        </div>
+                        <div class="cal-grid" id="calGrid"></div>
+                    </div>
+
+                    <label class="step-lbl" id="timeLbl" style="display:none;">3 — Escolha o Horário</label>
+                    <div class="time-grid" id="timeGrid"></div>
+                </div>
+
+                <div id="bookingFormSection" style="display:none;">
+                    <form id="formAg" onsubmit="App.submitAg(event)">
+                        <label class="step-lbl">4 — Seus Dados</label>
+                        <div class="ig"><label>Nome Completo</label><input type="text" id="nomeC" placeholder="Digite seu nome" required></div>
+                        <div class="ig"><label>Serviço</label><select id="svcC" required></select></div>
+                        <button type="submit" class="btn-agendar">✓ Confirmar Agendamento</button>
+                    </form>
+                </div>
+
+                <div id="bookingHint" class="booking-hint">← Selecione um barbeiro para ver os horários disponíveis</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="fl">GUSTA CORTES</div>
+        <p class="fc">© 2025 Gusta Cortes. Todos os direitos reservados.</p>
+        <div class="flinks"><a href="#">Instagram</a><a href="#">Email</a><a href="#">Localização</a></div>
+    </footer>
+
+    <!-- Modal Cliente -->
+    <div class="mbk" id="mCliente">
+        <div class="mbox">
+            <button class="mclose" onclick="App.closeM('mCliente')">✕</button>
+            <div id="vLogin">
+                <h2 class="mtitle">Área do Cliente</h2>
+                <p class="msub">Entre com seu email e senha para ver seus agendamentos.</p>
+                <div class="ig"><label>Email</label><input type="email" id="cLogin" placeholder="seu@email.com"></div>
+                <div class="ig"><label>Senha</label><input type="password" id="cSenha" placeholder="••••••"></div>
+                <button class="mbtn" onclick="App.doLogin()">Entrar</button>
+                <div class="mdiv">ou</div>
+                <div class="mlink">Não tem conta? <a onclick="App.showV('vCad')">Cadastre-se</a></div>
+            </div>
+            <div id="vCad" style="display:none;">
+                <h2 class="mtitle">Criar Conta</h2>
+                <p class="msub">Cadastre-se para gerenciar agendamentos.</p>
+                <div class="ig"><label>Nome</label><input type="text" id="cNome" placeholder="Seu nome completo"></div>
+                <div class="ig"><label>Email</label><input type="email" id="cEmailC" placeholder="seu@email.com"></div>
+                <div class="ig"><label>Senha</label><input type="password" id="cSenhaC" placeholder="Mínimo 6 caracteres"></div>
+                <button class="mbtn" onclick="App.doCadastro()">Criar Conta</button>
+                <div class="mlink" style="margin-top:14px;">Já tem conta? <a onclick="App.showV('vLogin')">Entrar</a></div>
+            </div>
+            <div id="vArea" style="display:none;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:10px;">
+                    <div><h2 class="mtitle" id="areaNome">Olá!</h2><p style="font-size:0.7rem;color:var(--muted);">Seus agendamentos</p></div>
+                    <button class="btn-sm danger" onclick="App.doLogout()">Sair</button>
+                </div>
+                <div class="apt-list" id="cliApts"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== APP BARBEIRO ===== -->
+<div id="app-barber">
+    <div id="bp-login-screen" class="bp-login-wrap">
+        <div class="bp-login-card">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,2.5vw,1.9rem);font-weight:700;color:var(--gold);letter-spacing:4px;margin-bottom:6px;">GUSTA CORTES</div>
+            <p style="font-size:clamp(0.58rem,0.8vw,0.68rem);color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:26px;">Portal do Barbeiro</p>
+            <h2 class="mtitle">Acesso Restrito</h2>
+            <p class="msub">Entre com suas credenciais.</p>
+            <div class="ig"><label>Usuário</label><input type="text" id="bpUser" placeholder="ex: gusta"></div>
+            <div class="ig"><label>Senha</label><input type="password" id="bpSenha" placeholder="••••••"></div>
+            <button class="mbtn" onclick="App.doLoginBarberPortal()">Acessar Painel ✂</button>
+            <div style="margin-top:16px;font-size:clamp(0.6rem,0.8vw,0.7rem);color:var(--muted);"><a href="#" style="color:var(--gold);text-decoration:none;" onclick="App.voltarSite()">← Voltar ao site</a></div>
+        </div>
+    </div>
+
+    <div id="bp-dashboard" style="display:none;">
+        <div class="bp-header" id="bpHeader">
+            <a href="#" class="bp-logo" onclick="App.voltarSite()">GUSTA CORTES</a>
+            <div class="bp-user-area">
+                <div class="bp-avatar" id="bpAv">G</div>
+                <div class="bp-user-info"><div class="bp-name" id="bpName">Gusta</div><div class="bp-role" id="bpRole">Head Barber</div></div>
+            </div>
+            <div class="bp-actions">
+                <button class="btn-sm" onclick="App.voltarSite()">🏠 Site</button>
+                <button class="btn-sm danger" onclick="App.logoutBarberPortal()">Sair</button>
+            </div>
+        </div>
+
+        <div class="bp-tabs" id="bpTabs">
+            <button class="bp-tab on" data-tab="agenda" onclick="App.switchBPTab(this,'agenda')">📅 Agenda</button>
+            <button class="bp-tab chef-only" data-tab="bloq" onclick="App.switchBPTab(this,'bloq')" style="display:none;">🚫 Bloquear</button>
+            <button class="bp-tab chef-only" data-tab="equipe" onclick="App.switchBPTab(this,'equipe')" style="display:none;">👥 Equipe</button>
+            <button class="bp-tab chef-only" data-tab="servs" onclick="App.switchBPTab(this,'servs')" style="display:none;">💈 Serviços</button>
+            <button class="bp-tab chef-only" data-tab="stats" onclick="App.switchBPTab(this,'stats')" style="display:none;">📊 Dashboard</button>
+            <button class="bp-tab chef-only" data-tab="historico" onclick="App.switchBPTab(this,'historico')" style="display:none;">📜 Histórico</button>
+        </div>
+
+        <div class="bp-content">
+
+            <!-- AGENDA -->
+            <div id="bp-tab-agenda">
+                <div class="period-btns">
+                    <button class="pbtn on" onclick="App.switchPeriodBP(this,'dia')">Hoje</button>
+                    <button class="pbtn" onclick="App.switchPeriodBP(this,'semana')">Semana</button>
+                    <button class="pbtn" onclick="App.switchPeriodBP(this,'mes')">Mês</button>
+                </div>
+                <div class="agenda-legend">
+                    <span><span class="legend-dot pending"></span>Aguardando atendimento</span>
+                    <span><span class="legend-dot done"></span>Corte concluído</span>
+                </div>
+                <div class="apt-list" id="bpAgendaList"></div>
+            </div>
+
+            <!-- BLOQUEAR -->
+            <div id="bp-tab-bloq" style="display:none;">
+                <div class="blk-chef-badge">👑 Controle exclusivo do Barbeiro Chefe</div>
+                <p style="font-size:clamp(0.65rem,0.9vw,0.76rem);color:var(--muted);margin-bottom:16px;">Bloqueie horários do <strong style="color:var(--text);">seu próprio calendário</strong> ou de <strong style="color:var(--text);">qualquer funcionário</strong>.</p>
+                <div class="blk-form">
+                    <div class="ig"><label>👤 Funcionário</label><select id="bpBlkBarber"></select></div>
+                    <div class="ig"><label>📅 Data</label><input type="date" id="bpBlkDate"></div>
+                    <div class="ig"><label>🕐 Horário</label><select id="bpBlkHora"><option value="dia_todo">Dia Todo</option></select></div>
+                    <div class="ig"><label>📝 Motivo</label><input type="text" id="bpBlkMotivo" placeholder="Ex: Folga..."></div>
+                    <button class="btn-blk" onclick="App.doBloquearBP()">+ Bloquear</button>
+                </div>
+                <div class="blk-section-title">Meus Horários Bloqueados</div>
+                <div class="blk-list" id="bpBlkList"></div>
+                <div id="equipeBloqSection" style="display:none;">
+                    <div class="blk-section-title">Horários Bloqueados da Equipe</div>
+                    <div class="blk-list" id="bpEquipeBlkList"></div>
+                </div>
+            </div>
+
+            <!-- EQUIPE -->
+            <div id="bp-tab-equipe" style="display:none;">
+                <div class="mgmt-grid">
+                    <div class="mgmt-card">
+                        <h3>👥 Barbeiros</h3>
+                        <div class="mgmt-list" id="bpEquipeList"></div>
+                    </div>
+                    <div class="mgmt-card">
+                        <h3>➕ Adicionar Barbeiro</h3>
+                        <div class="add-form" style="flex-direction:column;">
+                            <input type="text" id="bpNewBarberNome" placeholder="Nome completo">
+                            <input type="text" id="bpNewBarberUser" placeholder="Usuário (sem espaços)">
+                            <input type="text" id="bpNewBarberRole" placeholder="Cargo (ex: Senior Barber)">
+                            <input type="password" id="bpNewBarberSenha" placeholder="Senha">
+                            <button class="btn-xs save" onclick="App.addBarber()" style="width:100%;padding:clamp(8px,1.5vw,10px);">Adicionar Barbeiro</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVIÇOS -->
+            <div id="bp-tab-servs" style="display:none;">
+                <div class="mgmt-grid">
+                    <div class="mgmt-card">
+                        <h3>💈 Serviços</h3>
+                        <div class="mgmt-list" id="bpServsList"></div>
+                    </div>
+                    <div class="mgmt-card">
+                        <h3>➕ Adicionar / Editar</h3>
+                        <div class="add-form" style="flex-direction:column;">
+                            <input type="text" id="bpSvcNome" placeholder="Nome do serviço">
+                            <input type="text" id="bpSvcIcone" placeholder="Ícone (emoji)" maxlength="2">
+                            <input type="number" id="bpSvcPreco" placeholder="Preço (R$)" step="0.01">
+                            <input type="text" id="bpSvcDur" placeholder="Duração (ex: 40 minutos)">
+                            <input type="text" id="bpSvcDesc" placeholder="Descrição curta">
+                            <input type="hidden" id="bpSvcEditKey" value="">
+                            <button class="btn-xs save" onclick="App.saveService()" style="width:100%;padding:clamp(8px,1.5vw,10px);" id="bpSvcSaveBtn">Adicionar Serviço</button>
+                            <button class="btn-xs" onclick="App.cancelEditService()" style="width:100%;padding:clamp(8px,1.5vw,10px);display:none;" id="bpSvcCancelBtn">Cancelar Edição</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div id="bp-tab-stats" style="display:none;">
+                <div class="fat-filter-btns">
+                    <button class="fat-btn on" onclick="App.switchFatPeriod(this,'mes')">📆 Mês</button>
+                    <button class="fat-btn" onclick="App.switchFatPeriod(this,'semana')">📅 Semana</button>
+                    <button class="fat-btn" onclick="App.switchFatPeriod(this,'dia')">📌 Hoje</button>
+                </div>
+                <div class="kpis">
+                    <div class="kpi"><div class="kv" id="bpKAgend">0</div><div class="kl" id="bpKLbl">Agendamentos (Mês)</div></div>
+                    <div class="kpi"><div class="kv" id="bpKFat">R$0</div><div class="kl" id="bpKFatLbl">Faturamento (Mês)</div></div>
+                    <div class="kpi"><div class="kv" id="bpKTicket">R$0</div><div class="kl">Ticket Médio</div></div>
+                    <div class="kpi"><div class="kv" id="bpKTop">—</div><div class="kl">Serviço Mais Vendido</div></div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-box"><h4>📊 Agendamentos por Dia (Semana)</h4><canvas id="bpChartSemana"></canvas></div>
+                    <div class="chart-box"><h4>📈 Tendência do Mês</h4><canvas id="bpChartMes"></canvas></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+                    <h3 style="font-family:'Cormorant Garamond',serif;font-size:clamp(0.95rem,1.5vw,1.15rem);">Todos os Agendamentos</h3>
+                    <button class="btn-clear-data" onclick="App.clearAllData()">🗑 Limpar Tudo</button>
+                </div>
+                <div class="apt-list" id="bpAllApts"></div>
+            </div>
+
+            <!-- HISTÓRICO -->
+            <div id="bp-tab-historico" style="display:none;">
+                <div class="hist-only-done-notice">✂ Apenas cortes concluídos</div>
+                <div class="hist-filters">
+                    <div class="ig"><label>Data Início</label><input type="date" id="histInicio"></div>
+                    <div class="ig"><label>Data Fim</label><input type="date" id="histFim"></div>
+                    <div class="ig"><label>Barbeiro</label><select id="histBarber"><option value="todos">Todos</option></select></div>
+                    <div class="ig"><label>Serviço</label><select id="histSvc"><option value="todos">Todos</option></select></div>
+                    <button class="btn-xs save" onclick="App.loadHistorico()" style="height:38px;">🔍 Filtrar</button>
+                </div>
+                <div class="hist-summary" id="histSummary"></div>
+                <div id="histContent"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<!-- Firebase já foi carregado no head -->
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/barber-portal.js"></script>  <!-- deve vir antes de auth.js -->
+<script src="js/dashboard.js"></script>     <!-- também antes de auth.js -->
+<script src="js/auth.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
